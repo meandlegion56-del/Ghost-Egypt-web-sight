@@ -420,3 +420,35 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 });
+function playIntroSound() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+
+  const ctx = new AudioCtx();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  // نغمة تصاعدية تشبه دوران عداد RPM
+  osc.type = "sawtooth";
+  osc.frequency.setValueAtTime(75, ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(240, ctx.currentTime + 0.65);
+
+  // مستوى صوت هادئ ومريح
+  gain.gain.setValueAtTime(0.001, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.12);
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.7);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start();
+  osc.stop(ctx.currentTime + 0.72);
+}
+
+// محاولة التشغيل عند التحميل، ولو المتصفح منعها تشتغل عند أول نقرة
+window.addEventListener("DOMContentLoaded", () => {
+  playIntroSound();
+});
+document.addEventListener("pointerdown", () => {
+  playIntroSound();
+}, { once: true });
