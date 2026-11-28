@@ -4,20 +4,33 @@
   const introEl = document.getElementById("rpm-intro");
   const flashEl = document.getElementById("intro-flash");
   const gaugeStage = document.getElementById("gauge-stage");
-  const rpmNeedle = document.getElementById("rpm-needle");
-  const rpmArc = document.getElementById("rpm-arc");
-  const rpmReadout = document.getElementById("rpm-readout");
-  const introWord = document.getElementById("intro-word");
-  const dustLayer = document.getElementById("dust-layer");
+  const rpmNeedle =
+    document.getElementById("rpm-needle") ||
+    document.querySelector("[data-rpm-needle]");
+  const rpmArc =
+    document.getElementById("rpm-arc") ||
+    document.getElementById("rpm-progress-arc");
+  const rpmReadout =
+    document.getElementById("rpm-readout") ||
+    document.getElementById("rpm-number");
+  const introWord =
+    document.getElementById("intro-word") ||
+    document.getElementById("ghost-slam-word");
+  const dustLayer =
+    document.getElementById("dust-layer") ||
+    document.getElementById("slam-dust-layer");
   const scrollProgress = document.getElementById("scroll-progress");
   const toastBox = document.getElementById("toast-box");
   const videoModal = document.getElementById("video-modal");
   const modalIframe = document.getElementById("modal-iframe");
   const modalTitle = document.getElementById("modal-title");
   const modalCloseBtn = document.getElementById("modal-close-btn");
+  const replayBtn = document.getElementById("replay-intro-btn");
+  const skipBtn = document.getElementById("skip-intro-btn");
 
   const timers = [];
-  let isIntroFinished = false;
+  let isIntroRunning = false;
+  let statsAnimated = false;
 
   function schedule(fn, delay) {
     const id = window.setTimeout(fn, delay);
@@ -48,11 +61,7 @@
     const numNodes = document.querySelectorAll("[data-rpm]");
     numNodes.forEach((node) => {
       const targetRpm = Number(node.getAttribute("data-rpm")) || 0;
-      if (rpmValue >= targetRpm) {
-        node.classList.add("is-active");
-      } else {
-        node.classList.remove("is-active");
-      }
+      node.classList.toggle("is-active", rpmValue >= targetRpm);
     });
   }
 
@@ -110,9 +119,59 @@
     requestAnimationFrame(step);
   }
 
+  function animateStatNumber(el, targetValue, durationMs = 900) {
+    if (!el || Number.isNaN(targetValue)) return;
+    const prefix = el.dataset.prefix || "";
+    const suffix = el.dataset.suffix || "";
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min(1, (now - startTime) / Math.max(1, durationMs));
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = Math.round(targetValue * eased);
+      el.textContent = `${prefix}${val}${suffix}`;
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = `${prefix}${targetValue}${suffix}`;
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  function populateStats(force = false) {
+    if (statsAnimated && !force) return;
+    statsAnimated = true;
+
+    const videoCards = document.querySelectorAll("[data-category], .video-card, .edit-card");
+    const totalEdits = videoCards.length > 0 ? videoCards.length : 3;
+
+    const statNodes = document.querySelectorAll("[data-target], [data-count], .stat-value, .stat-number");
+    statNodes.forEach((node) => {
+      const rawAttr =
+        node.getAttribute("data-target") ||
+        node.getAttribute("data-count") ||
+        node.textContent.trim();
+      const parsed = Number(String(rawAttr).replace(/[^\d.-]/g, ""));
+
+      if (!Number.isNaN(parsed) && parsed > 0) {
+        animateStatNumber(node, parsed, 950);
+      } else {
+        const cardText = (node.closest(".stat-card, .stat-item, div") || node).textContent || "";
+        if (/fps|motion|smooth/i.test(cardText)) {
+          animateStatNumber(node, 120, 950);
+        } else if (/featured|edits|drops/i.test(cardText)) {
+          animateStatNumber(node, totalEdits, 950);
+        } else if (/channels|active/i.test(cardText)) {
+          animateStatNumber(node, 2, 950);
+        }
+      }
+    });
+  }
+
   function finishIntro() {
-    if (isIntroFinished) return;
-    isIntroFinished = true;
+    isIntroRunning = false;
     clearIntroTimers();
 
     if (flashEl) {
@@ -122,21 +181,26 @@
 
     if (introEl) {
       introEl.classList.add("is-done", "is-hidden");
-      window.setTimeout(() => {
-        introEl.style.display = "none";
-      }, 450);
+      introEl.style.display = "none";
     }
 
     document.body.classList.remove("intro-locked");
+    populateStats();
   }
 
   function runRpmIntro() {
+    clearIntroTimers();
+    isIntroRunning = true;
+
     if (!introEl) {
       finishIntro();
       return;
     }
 
+    introEl.style.display = "";
+    introEl.classList.remove("is-done", "is-hidden");
     document.body.classList.add("intro-locked");
+
     buildWordLetters(introWord ? introWord.dataset.word || "GHOST EGYPT" : "GHOST EGYPT");
     spawnDustAt(12);
 
@@ -160,7 +224,6 @@
       }, 120);
     });
 
-    // أمان إضافي عشان الإنترو ما يفضلش معلق لو حصل أي تأخير
     schedule(finishIntro, 2600);
   }
 
@@ -194,7 +257,41 @@
     videoModal.classList.add("is-open");
   }
 
+  function setupFilters() {
+    const filterButtons = document.querySelectorAll("[data-filter]");
+    const items = document.querySelectorAll("[data-category]");
+    if (!filterButtons.length || !items.length) return;
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filterValue = btn.getAttribute("data-filter") || "all";
+        filterButtons.forEach((b) => b.classList.remove("active", "is-active"));
+        btn.classList.add("active", "is-active");
+
+        items.forEach((item) => {
+          const itemCat = item.getAttribute("data-category") || "all";
+          const show = filterValue === "all" || itemCat === filterValue;
+          item.style.display = show ? "" : "none";
+        });
+      });
+    });
+  }
+
   document.addEventListener("click", (e) => {
+    const replayTrigger = e.target.closest("#replay-intro-btn, [data-replay-intro]");
+    if (replayTrigger) {
+      e.preventDefault();
+      runRpmIntro();
+      return;
+    }
+
+    const skipTrigger = e.target.closest("#skip-intro-btn, [data-skip-intro]");
+    if (skipTrigger) {
+      e.preventDefault();
+      finishIntro();
+      return;
+    }
+
     const trigger = e.target.closest("[data-video-src]");
     if (trigger) {
       e.preventDefault();
@@ -209,14 +306,27 @@
     if (copyBtn) {
       const textToCopy = copyBtn.getAttribute("data-copy") || "";
       if (textToCopy && navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(textToCopy).then(() => {
-          showToast("Copied!");
-        }).catch(() => {
-          showToast("Ready to copy");
-        });
+        navigator.clipboard
+          .writeText(textToCopy)
+          .then(() => showToast("Copied!"))
+          .catch(() => showToast("Ready to copy"));
       }
     }
   });
+
+  if (replayBtn) {
+    replayBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      runRpmIntro();
+    });
+  }
+
+  if (skipBtn) {
+    skipBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      finishIntro();
+    });
+  }
 
   if (modalCloseBtn) {
     modalCloseBtn.addEventListener("click", closeVideoModal);
@@ -243,5 +353,14 @@
     scrollProgress.style.width = `${Math.max(0, Math.min(100, pct))}%`;
   });
 
-  window.addEventListener("DOMContentLoaded", runRpmIntro);
+  window.addEventListener("DOMContentLoaded", () => {
+    setupFilters();
+    runRpmIntro();
+    schedule(() => {
+      if (isIntroRunning) {
+        finishIntro();
+      }
+      populateStats();
+    }, 2800);
+  });
 })();
