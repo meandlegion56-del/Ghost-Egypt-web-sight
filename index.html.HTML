@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghost Egypt edits | Official Creator Hub</title>
+    <link rel="canonical" href="https://ghost-egypt-edits-official-website.com/">
+    <meta property="og:url" content="https://ghost-egypt-edits-official-website.com/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="STILE.CSS">
+    <script src="SREPT.JS" defer></script>
+</head>
+<body>
+
+    <div id="rpm-intro" class="rpm-intro" aria-label="Intro Animation">
+        <div id="intro-flash" class="intro-flash"></div>
+
+        <div id="camera-rig" class="camera-rig">
+            <div id="gauge-stage" class="gauge-stage">
+                <div class="gauge-wrap">
+                    <svg class="rpm-svg" viewBox="0 0 360 250" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="rpmArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#ffb703" />
+                                <stop offset="68%" stop-color="#ff6b00" />
+                                <stop offset="100%" stop-color="#ef4444" />
+                            </linearGradient>
+                        </defs>
+
+                        <path class="rpm-track" d="M 60 195 A 120 120 0 1 1 300 195" />
+                        <path id="rpm-progress-arc" class="rpm-arc" d="M 60 195 A 120 120 0 1 1 300 195" />
+
+                        <g id="rpm-ticks" class="rpm-ticks"></g>
+
+                        <g id="rpm-needle" class="rpm-needle">
+                            <polygon points="176,195 184,195 180,79" fill="#ff3b30" />
+                        </g>
+                    </svg>
+
+                    <div class="rpm-readout">
+                        <span id="rpm-number">0</span>
+                        <small>RPM x1000 • REDLINE</small>
+                    </div>
+                </div>
+
+                <div id="exhaust-burst" class="exhaust-burst" aria-hidden="true">
+                    <span class="spark s1"></span>
+                    <span class="spark s2"></span>
+                    <span class="spark s3"></span>
+                    <span class="spark s4"></span>
+                    <span class="spark s5"></span>
+                    <span class="spark s6"></span>
+                    <span class="spark s7"></span>
+                    <span class="spark s8"></span>
+                    <span class="boom-tag">DOUBLE SPARK!</span>
+                </div>
+            </div>
+
+            <div id="cloud-layer" class="cloud-layer hidden" aria-hidden="true">
+                <div class="cloud-puff c1"></div>
+                <div class="cloud-puff c2"></div>
+                <div class="cloud-puff c3"></div>
+                <div class="cloud-puff c4"></div>
+                <div class="cloud-puff c5"></div>
+            </div>
+
+            <div id="egypt-reveal" class="egypt-reveal hidden">
+                <div id="slam-word-box" class="slam-word-box">
+                    <div id="ghost-slam-word" class="slam-line" aria-label="GHOST"></div>
+                    <div id="egypt-slam-word" class="slam-line egypt-line" aria-label="EGYPT"></div>
+                    <div id="slam-dust-layer" class="slam-dust-layer" aria-hidden="true"></div>
+                </div>
+
+                <div class="egypt-row">
+                    <svg class="egypt-flag" viewBox="0 0 90 60" role="img" aria-label="Flag of Egypt">
+                        <rect width="90" height="20" y="0" fill="#ce1126" />
+                        <rect width="90" height="20" y="20" fill="#ffffff" />
+                        <rect width="90" height="20" y="40" fill="#000000" />
+                        <g fill="#c09300" transform="translate(45,30)">
+                            <path d="M-4,-6 L4,-6 L6,-2 L3,1 L4,6 L0,4 L-4,6 L-3,1 L-6,-2 Z" />
+                            <circle cx="0" cy="-7" r="1.6" />
+                        </g>
+                    </svg>
+                </div>
+                <p class="egypt-sub">GHOST EGYPT • STUDIO LAUNCH</p>
+            </div>
+        </div>
+
+        <button type="button" id="skip-intro-btn" class="skip-intro-btn">Skip Intro</button>
+    </div>
+
+    <div id="scroll-progress" class="scroll-progress"></div>
+
+    <nav class="navbar">
+        <a href="#top" class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-ghost"></i></span>
+            <span>Ghost Egypt <em>edits</em></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#edits-sec">Edits</a>
+            <a href="#channels-sec">Channels</a>
+            <a href="#highlights-sec">Highlights</a>
+        </div>
+
+        <div class="nav-cta-group">
+            <button type="button" id="replay-intro-btn" class="nav-chip-btn">
+                <i class="fa-solid fa-gauge-high"></i> Replay Intro
+            </button>
+            <a href="https://www.tiktok.com/@ghost.egypt2" target="_blank" rel="noopener noreferrer" class="nav-chip-btn">
+                <i class="fa-brands fa-tiktok"></i> TikTok
+            </a>
+            <a href="https://www.youtube.com/@Ghostegyptedits" target="_blank" rel="noopener noreferrer" class="nav-order-btn">
+                <i class="fa-brands fa-youtube"></i> YouTube
+            </a>
+        </div>
+    </nav>
+
+    <header id="top" class="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <div class="hero-pill">
+                    <span>4K / 8K • 120FPS SHOWCASE HUB</span>
+                </div>
+                <h1>Ghost Egypt <span>edits</span></h1>
+                <p>High-impact edits, beat-synced transitions, and short cuts from @Ghostegyptedits and @ghost.egypt2 in one clean hub.</p>
+
+                <div class="hero-actions">
+                    <a href="https://www.youtube.com/@Ghostegyptedits" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        <i class="fa-brands fa-youtube"></i> YouTube Channel
+                    </a>
+                    <a href="https://www.tiktok.com/@ghost.egypt2" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                        <i class="fa-brands fa-tiktok"></i> TikTok @ghost.egypt2
+                    </a>
+                    <a href="#edits-sec" id="hero-explore-btn" class="btn btn-ghost">
+                        <i class="fa-solid fa-film"></i> Explore Edits
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-terminal">
+                <div class="terminal-bar">
+                    <div class="terminal-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span class="terminal-title">ghost_studio.config.json</span>
+                    <span class="terminal-status">120FPS READY</span>
+                </div>
+                <pre class="hero-code"><code>{
+  "creator": "Ghost Egypt",
+  "website": "https://ghost-egypt-edits-official-website.com",
+  "youtube": "@Ghostegyptedits",
+  "tiktok": "@ghost.egypt2",
+  "preset": "4K / 8K • 120FPS",
+  "featured_drops": 3
+}</code></pre>
+            </div>
+        </div>
+    </header>
+
+    <section class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-icon"><i class="fa-solid fa-display"></i></div>
+            <strong>4K / 8K</strong>
+            <span>Ultra Visual Preset</span>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon"><i class="fa-solid fa-gauge-high"></i></div>
+            <strong class="counter" data-target="120">0</strong>
+            <span>FPS Smooth Motion</span>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon"><i class="fa-solid fa-film"></i></div>
+            <strong class="counter" data-target="3">0</strong>
+            <span>Featured Edits</span>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <strong class="counter" data-target="2">0</strong>
+            <span>Active Channels</span>
+        </div>
+    </section>
+
+    <section id="edits-sec" class="section-wrap">
+        <div class="section-header">
+            <span class="section-tag">FEATURED VIDEOS</span>
+            <h2 class="section-heading">Featured Edits & Clips</h2>
+            <p class="section-sub">Browse channel edits and shorts with instant preview or direct YouTube watch.</p>
+        </div>
+
+        <div class="filter-bar">
+            <button type="button" class="filter-btn active" data-filter="all">All Drops (3)</button>
+            <button type="button" class="filter-btn" data-filter="video">YouTube Videos (2)</button>
+            <button type="button" class="filter-btn" data-filter="short">YouTube Shorts (1)</button>
+        </div>
+
+        <div class="cards-grid" id="edits-grid">
+            <article class="edit-card" data-category="video">
+                <div class="card-thumb">
+                    <img src="https://img.youtube.com/vi/B8rZft0AhYs/hqdefault.jpg" alt="15 September 2026">
+                    <span class="duration-tag">0:26 • 120FPS</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags">
+                        <span class="badge">YouTube Video</span>
+                        <span class="badge badge-quality">4K / 8K</span>
+                    </div>
+                    <h3>15 September 2026</h3>
+                    <p>Featured edit upload from Ghost Egypt on YouTube.</p>
+                    <div class="card-meta">
+                        <button type="button" class="btn btn-ghost preview-btn" data-video-id="B8rZft0AhYs" data-title="15 September 2026">
+                            <i class="fa-solid fa-expand"></i> Preview
+                        </button>
+                        <a href="https://www.youtube.com/watch?v=B8rZft0AhYs" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            <i class="fa-solid fa-play"></i> Watch
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="edit-card" data-category="video">
+                <div class="card-thumb">
+                    <img src="https://img.youtube.com/vi/tXIuWSheuP4/hqdefault.jpg" alt="15 September 2026 #2" loading="lazy">
+                    <span class="duration-tag">0:24 • 120FPS</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags">
+                        <span class="badge">Channel Edit</span>
+                        <span class="badge badge-quality">4K / 8K</span>
+                    </div>
+                    <h3>15 September 2026 #2</h3>
+                    <p>High-energy edit clip published on Ghost Egypt.</p>
+                    <div class="card-meta">
+                        <button type="button" class="btn btn-ghost preview-btn" data-video-id="tXIuWSheuP4" data-title="15 September 2026 #2">
+                            <i class="fa-solid fa-expand"></i> Preview
+                        </button>
+                        <a href="https://www.youtube.com/watch?v=tXIuWSheuP4" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            <i class="fa-solid fa-play"></i> Watch
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="edit-card" data-category="short">
+                <div class="card-thumb">
+                    <img src="https://img.youtube.com/vi/HYk9xHeGD8M/hqdefault.jpg" alt="15 September 2026 Short" loading="lazy">
+                    <span class="duration-tag">0:28 • 120FPS</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags">
+                        <span class="badge badge-short">YouTube Short</span>
+                        <span class="badge badge-quality">4K / 8K</span>
+                    </div>
+                    <h3>15 September 2026 Short</h3>
+                    <p>Short edit cut from Ghost Egypt channel.</p>
+                    <div class="card-meta">
+                        <button type="button" class="btn btn-ghost preview-btn" data-video-id="HYk9xHeGD8M" data-title="15 September 2026 Short">
+                            <i class="fa-solid fa-expand"></i> Preview
+                        </button>
+                        <a href="https://www.youtube.com/shorts/HYk9xHeGD8M" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            <i class="fa-solid fa-play"></i> Watch Short
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="videos-underline" aria-hidden="true"></div>
+    </section>
+
+    <section id="channels-sec" class="section-wrap">
+        <div class="section-header">
+            <span class="section-tag">OFFICIAL CHANNELS</span>
+            <h2 class="section-heading">YouTube & TikTok</h2>
+            <p class="section-sub">Direct access to the official channels and handles.</p>
+        </div>
+
+        <div class="channels-grid">
+            <div class="channel-card">
+                <div class="channel-top">
+                    <div class="channel-icon"><i class="fa-brands fa-youtube"></i></div>
+                    <span class="status-pill live">YOUTUBE</span>
+                </div>
+                <h3>Ghost Egypt edits</h3>
+                <p class="channel-handle">@Ghostegyptedits</p>
+                <p class="channel-desc">Main channel for full edits, visual showcases, and YouTube Shorts.</p>
+                <div class="channel-actions">
+                    <a href="https://www.youtube.com/@Ghostegyptedits" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Channel
+                    </a>
+                    <button type="button" class="btn btn-ghost copy-btn" data-copy="@Ghostegyptedits">
+                        <i class="fa-regular fa-copy"></i> Copy Handle
+                    </button>
+                </div>
+            </div>
+
+            <div class="channel-card">
+                <div class="channel-top">
+                    <div class="channel-icon"><i class="fa-brands fa-tiktok"></i></div>
+                    <span class="status-pill live">TIKTOK</span>
+                </div>
+                <h3>Ghost Egypt TikTok</h3>
+                <p class="channel-handle">@ghost.egypt2</p>
+                <p class="channel-desc">Short-form edits, fast transitions, and vertical clips on TikTok.</p>
+                <div class="channel-actions">
+                    <a href="https://www.tiktok.com/@ghost.egypt2" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open TikTok
+                    </a>
+                    <button type="button" class="btn btn-ghost copy-btn" data-copy="@ghost.egypt2">
+                        <i class="fa-regular fa-copy"></i> Copy Handle
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="highlights-sec" class="section-wrap">
+        <div class="section-header">
+            <span class="section-tag">WHY THIS HUB</span>
+            <h2 class="section-heading">Studio Highlights</h2>
+            <p class="section-sub">Clean structure, smooth cards, and direct links in one place.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-box">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h3>4K / 8K & 120FPS Vibe</h3>
+                <p>Crisp visual cards, smooth hover states, and clear video tags across the hub.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fa-solid fa-film"></i>
+                <h3>Instant Video Preview</h3>
+                <p>Open any edit right inside the modal player or jump straight to YouTube.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fa-solid fa-ghost"></i>
+                <h3>Ghost Egypt Hub</h3>
+                <p>All featured edits and official channel links gathered in one clean place.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <strong><i class="fa-solid fa-ghost"></i> Ghost Egypt</strong>
+                <span>@Ghostegyptedits • @ghost.egypt2</span>
+            </div>
+            <div class="footer-links">
+                <a href="https://www.youtube.com/@Ghostegyptedits" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="https://www.tiktok.com/@ghost.egypt2" target="_blank" rel="noopener noreferrer">TikTok</a>
+                <a href="#top">Ghost Egypt</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="video-modal" class="video-modal hidden" role="dialog" aria-modal="true">
+        <div class="video-modal-box">
+            <div class="video-modal-top">
+                <strong id="modal-video-title">Video Preview</strong>
+                <button type="button" id="close-modal-btn" class="modal-close-btn" aria-label="Close">&times;</button>
+            </div>
+            <div class="video-frame-wrap">
+                <iframe id="modal-iframe" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box" class="toast-box hidden"></div>
+
+</body>
+</html>
