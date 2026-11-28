@@ -569,4 +569,4 @@ window.addEventListener("DOMContentLoaded", () => {
 ["pointerdown", "keydown", "touchstart"].forEach((evtName) => {
   document.addEventListener(evtName, triggerIntroAudioOnce, { once: true });
 });
-}, { once: true });
+});
