@@ -420,35 +420,153 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 });
-function playIntroSound() {
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if (!AudioCtx) return;
-
-  const ctx = new AudioCtx();
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-
-  // نغمة تصاعدية تشبه دوران عداد RPM
-  osc.type = "sawtooth";
-  osc.frequency.setValueAtTime(75, ctx.currentTime);
-  osc.frequency.exponentialRampToValueAtTime(240, ctx.currentTime + 0.65);
-
-  // مستوى صوت هادئ ومريح
-  gain.gain.setValueAtTime(0.001, ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.12);
-  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.7);
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-
-  osc.start();
-  osc.stop(ctx.currentTime + 0.72);
+  function createNoiseBuffer(ctx, durationSec) {
+  const sampleRate = ctx.sampleRate;
+  const length = Math.max(1, Math.floor(sampleRate * durationSec));
+  const buffer = ctx.createBuffer(1, length, sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < length; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+  return buffer;
 }
 
-// محاولة التشغيل عند التحميل، ولو المتصفح منعها تشتغل عند أول نقرة
+function playGhostEgyptIntroSound() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+
+  const ctx = new AudioCtx();
+  if (ctx.state === "suspended") {
+    ctx.resume().catch(() => {});
+  }
+
+  const now = ctx.currentTime;
+  const noiseBuffer = createNoiseBuffer(ctx, 2.2);
+
+  // 1) صوت الموتور والـ RPM وهو بيعلى: "فام.. فام.. فام"
+  const revs = [
+    { start: 0.00, dur: 0.24, fStart: 68,  fEnd: 135, peak: 0.11 },
+    { start: 0.24, dur: 0.24, fStart: 105, fEnd: 195, peak: 0.13 },
+    { start: 0.48, dur: 0.30, fStart: 150, fEnd: 290, peak: 0.16 }
+  ];
+
+  revs.forEach((rev) => {
+    const osc = ctx.createOscillator();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(rev.fStart, now + rev.start);
+    osc.frequency.exponentialRampToValueAtTime(rev.fEnd, now + rev.start + rev.dur);
+
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(320, now + rev.start);
+    filter.frequency.exponentialRampToValueAtTime(1150, now + rev.start + rev.dur);
+
+    gain.gain.setValueAtTime(0.0001, now + rev.start);
+    gain.gain.linearRampToValueAtTime(rev.peak, now + rev.start + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + rev.start + rev.dur);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now + rev.start);
+    osc.stop(now + rev.start + rev.dur + 0.02);
+  });
+
+  // 2) دريفت وخبط في النص ("بوم بوم بوم...") عند الثانية 0.78
+  const driftStart = 0.78;
+  const driftDur = 0.34;
+
+  // صوت احتكاك/دريفت عالي شوية
+  const driftNoise = ctx.createBufferSource();
+  driftNoise.buffer = noiseBuffer;
+  const driftFilter = ctx.createBiquadFilter();
+  driftFilter.type = "bandpass";
+  driftFilter.frequency.setValueAtTime(1400, now + driftStart);
+  driftFilter.frequency.linearRampToValueAtTime(920, now + driftStart + driftDur);
+  driftFilter.Q.value = 4.5;
+
+  const driftGain = ctx.createGain();
+  driftGain.gain.setValueAtTime(0.0001, now + driftStart);
+  driftGain.gain.linearRampToValueAtTime(0.09, now + driftStart + 0.05);
+  driftGain.gain.exponentialRampToValueAtTime(0.001, now + driftStart + driftDur);
+
+  driftNoise.connect(driftFilter);
+  driftFilter.connect(driftGain);
+  driftGain.connect(ctx.destination);
+  driftNoise.start(now + driftStart);
+  driftNoise.stop(now + driftStart + driftDur + 0.02);
+
+  // سلسلة خبطات "بوم بوم بوم..." في المنتصف
+  const boomTimes = [0.84, 0.94, 1.04, 1.13, 1.21, 1.28];
+  boomTimes.forEach((t, idx) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const isMainHit = idx === boomTimes.length - 1;
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(isMainHit ? 145 : 120, now + t);
+    osc.frequency.exponentialRampToValueAtTime(36, now + t + (isMainHit ? 0.28 : 0.14));
+
+    const amp = isMainHit ? 0.34 : 0.18;
+    gain.gain.setValueAtTime(0.001, now + t);
+    gain.gain.linearRampToValueAtTime(amp, now + t + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + t + (isMainHit ? 0.30 : 0.15));
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now + t);
+    osc.stop(now + t + (isMainHit ? 0.32 : 0.16));
+  });
+
+  // 3) صوت هواء عالي السرعة عند الفتح (يبدأ عند الثانية 1.32)
+  const rushStart = 1.32;
+  const rushDur = 0.75;
+
+  const airSource = ctx.createBufferSource();
+  airSource.buffer = noiseBuffer;
+
+  const airFilter = ctx.createBiquadFilter();
+  airFilter.type = "bandpass";
+  airFilter.Q.value = 1.1;
+  airFilter.frequency.setValueAtTime(420, now + rushStart);
+  airFilter.frequency.exponentialRampToValueAtTime(2600, now + rushStart + 0.28);
+  airFilter.frequency.exponentialRampToValueAtTime(650, now + rushStart + rushDur);
+
+  const airGain = ctx.createGain();
+  airGain.gain.setValueAtTime(0.0001, now + rushStart);
+  airGain.gain.linearRampToValueAtTime(0.22, now + rushStart + 0.22);
+  airGain.gain.exponentialRampToValueAtTime(0.001, now + rushStart + rushDur);
+
+  airSource.connect(airFilter);
+  airFilter.connect(airGain);
+  airGain.connect(ctx.destination);
+
+  airSource.start(now + rushStart);
+  airSource.stop(now + rushStart + rushDur + 0.02);
+
+  return ctx;
+}
+
+let hasTriggeredIntroAudio = false;
+
+function triggerIntroAudioOnce() {
+  if (hasTriggeredIntroAudio) return;
+  hasTriggeredIntroAudio = true;
+  playGhostEgyptIntroSound();
+}
+
 window.addEventListener("DOMContentLoaded", () => {
-  playIntroSound();
+  const ctx = playGhostEgyptIntroSound();
+  if (ctx && ctx.state === "running") {
+    hasTriggeredIntroAudio = true;
+  }
 });
-document.addEventListener("pointerdown", () => {
-  playIntroSound();
+
+["pointerdown", "keydown", "touchstart"].forEach((evtName) => {
+  document.addEventListener(evtName, triggerIntroAudioOnce, { once: true });
+});
 }, { once: true });
